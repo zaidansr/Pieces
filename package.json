@@ -1,0 +1,24 @@
+{
+  "name": "pieces",
+  "productName": "Pieces",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Explore and compare local 3D scan revisions",
+  "main": "dist/desktop.js",
+  "scripts": {
+    "build": "pnpm run build:desktop && pnpm run build:viewer",
+    "build:desktop": "tsc -p tsconfig.desktop.json",
+    "build:viewer": "tsc -p renderer/tsconfig.json && esbuild renderer/app.ts --bundle --format=iife --target=chrome120 --minify --outfile=site/app.js",
+    "start": "electron ."
+  },
+  "dependencies": {
+    "three": "0.160.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "@types/three": "0.160.0",
+    "electron": "45.6.1",
+    "esbuild": "0.25.12",
+    "typescript": "5.9.3"
+  }
+}

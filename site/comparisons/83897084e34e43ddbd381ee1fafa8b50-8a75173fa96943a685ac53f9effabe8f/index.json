@@ -1,0 +1,22 @@
+{
+  "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+  ],
+  "added": "comparisons/83897084e34e43ddbd381ee1fafa8b50-8a75173fa96943a685ac53f9effabe8f/57835f6f5d014869ac201a11b8f63181/added.glb",
+  "removed": "comparisons/83897084e34e43ddbd381ee1fafa8b50-8a75173fa96943a685ac53f9effabe8f/57835f6f5d014869ac201a11b8f63181/removed.glb"
+}

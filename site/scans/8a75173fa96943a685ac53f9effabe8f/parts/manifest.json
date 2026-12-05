@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "source": "geometry",
+  "base": "scans/8a75173fa96943a685ac53f9effabe8f/parts/base.glb",
+  "baseMaterial": {
+    "roughness": 0.85,
+    "metalness": 0.02
+  },
+  "planeY": -0.00193,
+  "parts": [
+    {
+      "id": "part-1",
+      "label": "Object 1",
+      "asset": "scans/8a75173fa96943a685ac53f9effabe8f/parts/part-1.glb",
+      "origin": [
+        -0.19989,
+        -0.00193,
+        -0.34777
+      ],
+      "size": [
+        0.2233,
+        0.17864,
+        0.19729
+      ],
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotationY": 0.0,
+      "faces": 6954,
+      "material": {
+        "roughness": 0.74,
+        "metalness": 0.06
+      }
+    },
+    {
+      "id": "part-2",
+      "label": "Object 2",
+      "asset": "scans/8a75173fa96943a685ac53f9effabe8f/parts/part-2.glb",
+      "origin": [
+        0.21659,
+        -0.00193,
+        0.37889
+      ],
+      "size": [
+        0.42731,
+        0.14806,
+        0.32564
+      ],
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotationY": 0.0,
+      "faces": 17370,
+      "material": {
+        "roughness": 0.74,
+        "metalness": 0.06
+      }
+    }
+  ]
+}

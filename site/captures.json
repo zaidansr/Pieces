@@ -1,0 +1,46 @@
+[
+  {
+    "id": "83897084e34e43ddbd381ee1fafa8b50",
+    "scene": "Tabletop",
+    "message": "Before",
+    "parent": null,
+    "date": "2026-12-05T07:00:26.776924+00:00",
+    "revision": 1,
+    "views": 80,
+    "frames": 80,
+    "faces": 17937,
+    "vertices": 9319,
+    "center": [
+      0.0,
+      0.22,
+      0.0
+    ],
+    "span": 5.15,
+    "theta": -0.58,
+    "phi": 0.96,
+    "asset": "scans/83897084e34e43ddbd381ee1fafa8b50/scan.glb",
+    "preview": "scans/83897084e34e43ddbd381ee1fafa8b50/source.jpg"
+  },
+  {
+    "id": "8a75173fa96943a685ac53f9effabe8f",
+    "scene": "Tabletop",
+    "message": "After",
+    "parent": "83897084e34e43ddbd381ee1fafa8b50",
+    "date": "2026-12-05T07:01:15.030765+00:00",
+    "revision": 2,
+    "views": 80,
+    "frames": 80,
+    "faces": 120080,
+    "vertices": 59781,
+    "center": [
+      0.003991058167187644,
+      0.05302723933285348,
+      -0.06541617857424786
+    ],
+    "span": 2.0837831232515907,
+    "theta": -0.38,
+    "phi": 1.02,
+    "asset": "scans/8a75173fa96943a685ac53f9effabe8f/scan.glb",
+    "preview": "scans/8a75173fa96943a685ac53f9effabe8f/source.jpg"
+  }
+]

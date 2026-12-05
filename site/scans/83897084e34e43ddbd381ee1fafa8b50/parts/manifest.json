@@ -1,0 +1,168 @@
+{
+  "version": 1,
+  "source": "gemini",
+  "base": "scans/83897084e34e43ddbd381ee1fafa8b50/parts/base.glb",
+  "baseMaterial": {
+    "roughness": 0.86,
+    "metalness": 0.02
+  },
+  "planeY": 0.0,
+  "parts": [
+    {
+      "id": "part-1",
+      "label": "Water bottle",
+      "asset": "scans/83897084e34e43ddbd381ee1fafa8b50/parts/part-1.glb",
+      "origin": [
+        -0.58145,
+        0.0,
+        -1.11476
+      ],
+      "size": [
+        0.34989,
+        0.67031,
+        0.35531
+      ],
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotationY": 0.0,
+      "faces": 3479,
+      "material": {
+        "roughness": 0.42,
+        "metalness": 0.32
+      }
+    },
+    {
+      "id": "part-2",
+      "label": "Brown notebook",
+      "asset": "scans/83897084e34e43ddbd381ee1fafa8b50/parts/part-2.glb",
+      "origin": [
+        -0.69624,
+        0.0,
+        -0.0643
+      ],
+      "size": [
+        0.62509,
+        0.12078,
+        0.76031
+      ],
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotationY": 0.0,
+      "faces": 567,
+      "material": {
+        "roughness": 0.78,
+        "metalness": 0.04
+      }
+    },
+    {
+      "id": "part-3",
+      "label": "Paper sheet",
+      "asset": "scans/83897084e34e43ddbd381ee1fafa8b50/parts/part-3.glb",
+      "origin": [
+        0.67444,
+        0.0,
+        -0.66621
+      ],
+      "size": [
+        1.10594,
+        0.017,
+        1.03801
+      ],
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotationY": 0.0,
+      "faces": 3740,
+      "material": {
+        "roughness": 0.92,
+        "metalness": 0.0
+      }
+    },
+    {
+      "id": "part-4",
+      "label": "Black backpack",
+      "asset": "scans/83897084e34e43ddbd381ee1fafa8b50/parts/part-4.glb",
+      "origin": [
+        0.84404,
+        0.0,
+        0.37548
+      ],
+      "size": [
+        1.4086,
+        0.52185,
+        1.23037
+      ],
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotationY": 0.0,
+      "faces": 9539,
+      "material": {
+        "roughness": 0.88,
+        "metalness": 0.04
+      }
+    },
+    {
+      "id": "part-5",
+      "label": "Brown plushie",
+      "asset": "scans/83897084e34e43ddbd381ee1fafa8b50/parts/part-5.glb",
+      "origin": [
+        0.43823,
+        0.0,
+        1.51203
+      ],
+      "size": [
+        0.47364,
+        0.12334,
+        0.29404
+      ],
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotationY": 0.0,
+      "faces": 547,
+      "material": {
+        "roughness": 0.94,
+        "metalness": 0.0
+      }
+    },
+    {
+      "id": "part-6",
+      "label": "Pen",
+      "asset": "scans/83897084e34e43ddbd381ee1fafa8b50/parts/part-6.glb",
+      "origin": [
+        -0.29919,
+        0.0,
+        0.57435
+      ],
+      "size": [
+        0.15238,
+        0.0412,
+        0.38055
+      ],
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotationY": 0.0,
+      "faces": 29,
+      "material": {
+        "roughness": 0.35,
+        "metalness": 0.25
+      }
+    }
+  ]
+}

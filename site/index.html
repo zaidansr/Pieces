@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f6f6f6" />
+    <title>Pieces — Scene inspector</title>
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' blob:; font-src 'self'; object-src 'none'; base-uri 'none'"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="mast">
+      <div class="mast-inner">
+        <div class="identity">
+          <span class="mark" aria-hidden="true"><i></i><b></b><em></em></span
+          ><strong>Pieces</strong
+          ><span class="tagline">Physical version control</span>
+        </div>
+        <div class="header-actions">
+          <button class="sub-button" id="new" hidden>＋ New scan</button
+          ><button class="present" id="present">Present ↗</button>
+        </div>
+      </div>
+    </header>
+    <main class="shell">
+      <div class="crumb">Workspace <span>/</span> <b>Capture library</b></div>
+      <div class="page-head">
+        <h1>Scene inspector<span>.</span></h1>
+        <div
+          class="scene-switch"
+          aria-label="Scene selection"
+          role="group"
+          id="scene-switch"
+        ></div>
+      </div>
+      <div class="layout">
+        <section
+          class="stage-section"
+          id="stage-section"
+          aria-label="Scene viewer"
+        >
+          <div class="stage" id="stage">
+            <canvas
+              id="model"
+              tabindex="0"
+              aria-label="Interactive 3D scene. Drag or use arrow keys to orbit. Press plus or minus to zoom."
+            ></canvas>
+            <img id="fallback" alt="Prepared view of the scene" hidden />
+            <div class="stage-heading">
+              <div class="stage-kicker">
+                <i class="live-dot"></i
+                ><span id="render-label">3D VIEWPORT</span>
+              </div>
+              <h2 id="scene-title">Workshop bench</h2>
+            </div>
+            <div class="stage-tools">
+              <button
+                id="shading-toggle"
+                class="stage-tool stage-tool-pill"
+                title="Switch 3D shading (Lit / Flat / Wire)"
+                hidden
+              >
+                ☀ Lit</button
+              ><button
+                id="enhance-scan"
+                class="stage-tool stage-tool-pill"
+                title="Enhance 3D model with Nano Banana"
+                hidden
+              >
+                ✦ Enhance</button
+              ><button
+                id="edit-toggle"
+                class="stage-tool stage-tool-pill"
+                title="Toggle Edit mode"
+                aria-pressed="false"
+                hidden
+              >
+                ✎ Edit</button
+              ><button
+                id="reset"
+                class="stage-tool"
+                title="Reset camera"
+                aria-label="Reset camera"
+              >
+                ↺</button
+              ><button
+                id="expand"
+                class="stage-tool"
+                title="Enter presentation mode"
+                aria-label="Enter presentation mode"
+              >
+                ⛶
+              </button>
+            </div>
+            <div class="pins" aria-hidden="true">
+              <span class="pin pin-old" id="pin-old">− <b>Removed</b></span
+              ><span class="pin pin-new" id="pin-new">+ <b>Added</b></span>
+            </div>
+            <div class="loading" id="status" role="status">Loading scene…</div>
+            <div class="view-chooser" role="group" aria-label="Comparison view">
+              <button data-mode="before">Before</button
+              ><button data-mode="diff" aria-pressed="true">
+                <i data-icon="layers"></i>Changes</button
+              ><button data-mode="after">After</button>
+            </div>
+            <button id="leave" class="leave" hidden>
+              <i data-icon="collapse"></i> Exit presentation
+            </button>
+          </div>
+          <div class="stage-foot">
+            <span id="camera-hint"
+              ><i data-icon="orbit"></i> Drag to orbit <b>·</b> Scroll to
+              zoom</span
+            ><span id="origin"
+              ><i data-icon="cube"></i> Illustrative 3D scene</span
+            >
+          </div>
+        </section>
+        <aside class="inspector" aria-label="Revision inspector">
+          <section class="panel history">
+            <div class="panel-title">
+              <h2>Revision history</h2>
+              <span id="count">2 commits</span>
+            </div>
+            <div id="revisions"></div>
+          </section>
+          <section class="panel" id="evidence">
+            <div class="panel-title"><h2>Capture evidence</h2></div>
+            <button id="source" class="source-button" title="View source frame">
+              <img id="source-photo" alt="Original video frame" />
+            </button>
+            <p id="stats"></p>
+            <p id="gemini-note" role="status"></p>
+          </section>
+          <section class="panel" id="parts-panel" hidden>
+            <div class="panel-title">
+              <h2>Scene parts</h2>
+              <span id="parts-badge">Not separated</span>
+            </div>
+            <div class="parts-actions">
+              <button type="button" id="separate-parts" class="sub-button">
+                ✦ Separate parts (AI)
+              </button>
+              <button
+                type="button"
+                id="parts-edit-toggle"
+                class="sub-button"
+                aria-pressed="false"
+                hidden
+              >
+                Edit mode
+              </button>
+            </div>
+            <div id="parts-list"></div>
+            <div id="part-controls" class="part-controls" hidden>
+              <span id="selected-part-name" class="selected-part-name"></span>
+              <div class="part-controls-btns">
+                <button
+                  type="button"
+                  id="rot-left"
+                  class="sub-button"
+                  title="Rotate left 15° (Q)"
+                >
+                  ↺ −15°
+                </button>
+                <button
+                  type="button"
+                  id="rot-right"
+                  class="sub-button"
+                  title="Rotate right 15° (E)"
+                >
+                  ↻ +15°
+                </button>
+                <button
+                  type="button"
+                  id="reset-part"
+                  class="sub-button"
+                  title="Reset selected part (R)"
+                >
+                  Reset
+                </button>
+              </div>
+            </div>
+            <div id="layout-actions" class="parts-actions" hidden>
+              <button type="button" id="save-layout" class="present" disabled>
+                Save layout
+              </button>
+              <button type="button" id="reset-layout" class="sub-button">
+                Reset all
+              </button>
+            </div>
+          </section>
+          <section class="panel layers">
+            <div class="panel-title">
+              <h2>Change layers</h2>
+              <i data-icon="layers"></i>
+            </div>
+            <button class="layer" id="added" role="switch" aria-checked="true">
+              <span class="layer-symbol add">+</span
+              ><span class="layer-copy"
+                ><strong>Added</strong
+                ><small>Present in the newer revision</small></span
+              ><span class="switch"></span>
+            </button>
+            <button
+              class="layer"
+              id="removed"
+              role="switch"
+              aria-checked="true"
+            >
+              <span class="layer-symbol remove">−</span
+              ><span class="layer-copy"
+                ><strong>Removed</strong
+                ><small>Present in the older revision</small></span
+              ><span class="switch"></span>
+            </button>
+          </section>
+        </aside>
+      </div>
+      <section class="comparison-strip">
+        <div class="strip-icon"><i data-icon="branch"></i></div>
+        <div>
+          <div class="strip-label">COMPARISON NOTE</div>
+          <p id="comparison-note"></p>
+        </div>
+        <span class="strip-id" id="compare-id"></span>
+      </section>
+      <div id="job" role="status"></div>
+    </main>
+    <div class="sr-only" aria-live="polite" id="announce"></div>
+    <script src="vendor/three.min.js"></script>
+    <script src="collection.js"></script>
+    <script src="scenes.js"></script>
+    <script src="viewer.js"></script>
+    <dialog id="import-dialog">
+      <form id="import-form">
+        <h2>New scan</h2>
+        <p>Import a video as a revision in a scene.</p>
+        <button type="button" id="choose-file" class="sub-button">
+          Choose MP4 or MOV</button
+        ><span id="selection"></span>
+        <label
+          >Scene<input
+            id="scene-name"
+            list="scene-names"
+            required
+            maxlength="100" /><datalist id="scene-names"></datalist
+        ></label>
+        <label
+          >Commit message<input
+            id="message"
+            required
+            maxlength="160"
+            placeholder="Moved the silver laptop"
+        /></label>
+        <label class="gemini-option"
+          ><input
+            type="checkbox"
+            id="use-gemini"
+            aria-describedby="gemini-help"
+          />
+          Add a Gemini capture note</label
+        >
+        <p id="gemini-help">
+          Sends the selected video to Google Gemini. Up to 14 MiB.
+        </p>
+        <label id="gemini-key-label" hidden
+          >Gemini API key
+          <input
+            id="gemini-key"
+            type="password"
+            autocomplete="off"
+            spellcheck="false"
+            maxlength="512"
+        /></label>
+        <div class="dialog-actions">
+          <button type="button" id="dismiss" class="sub-button">Cancel</button
+          ><button class="present" id="import-submit" disabled>
+            Reconstruct
+          </button>
+        </div>
+        <p id="import-error" role="status"></p>
+      </form>
+    </dialog>
+    <dialog id="source-dialog">
+      <img id="large-source" alt="Original video frame" /><button
+        id="close-source"
+        class="sub-button"
+      >
+        Close
+      </button>
+    </dialog>
+    <dialog id="segment-dialog">
+      <form id="segment-form">
+        <h2>Separate 3D parts</h2>
+        <p>
+          Split movable objects (like laptops, mice, or chairs) from the fixed
+          tabletop/floor so you can drag and arrange them in Edit mode.
+        </p>
+        <label class="gemini-option"
+          ><input type="checkbox" id="seg-use-gemini" checked /> Use Gemini AI
+          to detect &amp; name parts</label
+        >
+        <p id="seg-gemini-help" class="seg-help">
+          Sends a top-down view of this scan to Gemini. Uncheck (or leave key
+          empty) to separate parts offline using 3D clustering.
+        </p>
+        <label id="seg-key-label"
+          >Gemini API key (optional)
+          <input
+            id="seg-gemini-key"
+            type="password"
+            autocomplete="off"
+            spellcheck="false"
+            maxlength="512"
+        /></label>
+        <div class="dialog-actions">
+          <button type="button" id="seg-dismiss" class="sub-button">
+            Cancel</button
+          ><button class="present" id="seg-submit">Separate parts</button>
+        </div>
+        <p id="seg-error" role="status"></p>
+      </form>
+    </dialog>
+    <dialog id="enhance-dialog">
+      <form id="enhance-form">
+        <h2>Enhance 3D scan with Nano Banana</h2>
+        <p>
+          Smooths rough geometry, fills missing tabletop holes, and uses Google
+          Nano Banana to re-project a sharp, photorealistic texture onto the 3D
+          model.
+        </p>
+        <label class="gemini-option"
+          ><input type="checkbox" id="enh-use-nano" checked /> Use Nano Banana
+          AI texture enhancement</label
+        >
+        <p class="seg-help">
+          Requires a Gemini API key. Uncheck (or leave key blank) to run offline
+          mesh smoothing &amp; hole-filling only.
+        </p>
+        <label id="enh-key-label"
+          >Gemini API key
+          <input
+            id="enh-gemini-key"
+            type="password"
+            autocomplete="off"
+            spellcheck="false"
+            maxlength="512"
+        /></label>
+        <div class="dialog-actions">
+          <button type="button" id="enh-dismiss" class="sub-button">
+            Cancel</button
+          ><button class="present" id="enh-submit">✦ Enhance</button>
+        </div>
+      </form>
+    </dialog>
+    <script src="app.js"></script>
+  </body>
+</html>
